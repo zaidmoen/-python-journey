@@ -94,6 +94,30 @@ class LinkedList:
         self.length -= 1
         return removed.data
 
+    def set_value(self, index, data):
+        temp = self.get_node(index)
+        if temp:
+            temp.data = data
+            return True
+        return False
+
+    def reverse(self):
+        temp = self.head
+        self.head = self.tail
+        self.tail = temp
+        after = temp.next
+        before = None
+        for _ in range(self.length):
+            after = temp.next
+            temp.next = before
+            before = temp
+            temp = after
+
+    def clear(self):
+        self.head = None
+        self.tail = None
+        self.length = 0
+
     def __str__(self):
         values = []
         current = self.head
